@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/cupertino.dart';
 
 import '../../features/chat/presentation/pages/chat_page.dart';
 import '../../features/detail/presentation/pages/detail_page.dart';
