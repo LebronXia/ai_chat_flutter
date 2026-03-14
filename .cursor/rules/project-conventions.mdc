@@ -1,0 +1,61 @@
+---
+alwaysApply: true
+---
+
+## 3.1 技术架构
+
+| 项目 | 方案 |
+|------|------|
+| **开发框架** | Flutter |
+| **状态管理** | Riverpod（主状态）+ Cubit（复杂流程） |
+| **网络请求** | Dio + Retrofit |
+| **依赖注入** | Injectable + GetIt |
+| **路由管理** | AutoRoute |
+| **本地存储** | Hive shared_preferences |
+| **代码生成** | build_runner（Freezed、JSON 序列化等） |
+| **架构模式** | Clean Architecture（分层架构） |
+
+## 3.2 项目目录结构（规划）
+
+```
+lib/
+├── app/                          # 应用入口、主题、路由配置
+│   ├── app.dart
+│   ├── router/
+│   └── theme/
+├── core/                         # 核心层：通用工具、常量、网络配置
+│   ├── constants/
+│   ├── network/
+│   ├── utils/
+│   └── extensions/
+├── features/                     # 功能模块（按功能划分）
+│   ├── home/                     # 首页模块
+│   │   ├── data/
+│   │   ├── domain/
+│   │   └── presentation/
+│   ├── chat/                     # 对话模块
+│   │   ├── data/
+│   │   │   ├── datasources/
+│   │   │   ├── models/
+│   │   │   └── repositories/
+│   │   ├── domain/
+│   │   │   ├── entities/
+│   │   │   ├── repositories/
+│   │   │   └── usecases/
+│   │   └── presentation/
+│   │       ├── pages/
+│   │       ├── widgets/
+│   │       └── providers/
+│   ├── search_result/            # 搜索结果模块
+│   │   ├── data/
+│   │   ├── domain/
+│   │   └── presentation/
+│   └── detail/                   # 详情页模块
+│       ├── data/
+│       ├── domain/
+│       └── presentation/
+├── shared/                       # 共享组件和模型
+│   ├── widgets/
+│   └── models/
+└── injection.dart                # 依赖注入配置
+```
