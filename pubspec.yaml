@@ -40,6 +40,7 @@ dependencies:
   logger: ^2.5.0
   equatable: ^2.0.7
 
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -53,9 +54,17 @@ dev_dependencies:
   auto_route_generator: ^10.4.0
   injectable_generator: ^2.7.0
   riverpod_generator: ^4.0.3
+  flutter_gen_runner: ^5.13.0+1
+
 
 flutter:
   uses-material-design: true
 
   assets:
     - assets/images/
+
+flutter_gen:
+  output: lib/resource/
+  colors:
+    inputs:
+      - assets/color/colors.xml

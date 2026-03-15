@@ -69,31 +69,32 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   }
 
   Future<void> _login() async {
-    if (!_agreed) return;
-    final phone = _phoneController.text.trim();
-    final code = _codeController.text.trim();
-    if (phone.isEmpty || code.isEmpty) return;
-    setState(() => _loading = true);
-    final repo = ref.read(loginRepositoryProvider);
-    try {
-      final result = await repo.loginByPhone(phone, code, '86');
-      if (result.success && mounted) {
-        context.router.replaceAll([const HomeRoute()]);
-        if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('登录成功: ${result.userId}')),
-          );
-        }
-      }
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('登录失败')),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
+    AutoRouter.of(context).navigate(const RegisterRoute());
+    // if (!_agreed) return;
+    // final phone = _phoneController.text.trim();
+    // final code = _codeController.text.trim();
+    // if (phone.isEmpty || code.isEmpty) return;
+    // setState(() => _loading = true);
+    // final repo = ref.read(loginRepositoryProvider);
+    // try {
+    //   final result = await repo.loginByPhone(phone, code, '86');
+    //   if (result.success && mounted) {
+    //     context.router.replaceAll([const HomeRoute()]);
+    //     if (context.mounted) {
+    //       ScaffoldMessenger.of(context).showSnackBar(
+    //         SnackBar(content: Text('登录成功: ${result.userId}')),
+    //       );
+    //     }
+    //   }
+    // } catch (_) {
+    //   if (mounted) {
+    //     ScaffoldMessenger.of(context).showSnackBar(
+    //       const SnackBar(content: Text('登录失败')),
+    //     );
+    //   }
+    // } finally {
+    //   if (mounted) setState(() => _loading = false);
+    // }
   }
 
   @override
